@@ -1,0 +1,471 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow Guide | Consejos de belleza</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #24211f;
+      background: #eae6dc;
+    }
+    a { color: inherit; }
+    header {
+      min-height: 110px;
+      padding: 22px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      background: #eae6dc;
+    }
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 35px;
+      font-style: italic;
+      line-height: .9;
+      white-space: nowrap;
+    }
+    .logo span {
+      display: block;
+      margin: 8px 0 0 32px;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      font-style: normal;
+    }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      transition: opacity .2s;
+    }
+    nav a:hover { opacity: .55; }
+    .hero {
+      min-height: 590px;
+      padding: 25px 5% 55px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5%;
+      align-items: center;
+    }
+    .hero-copy { max-width: 570px; }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #777064;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(54px, 7vw, 88px);
+      line-height: .98;
+      font-weight: 400;
+      letter-spacing: -5px;
+      margin: 0 0 25px;
+    }
+    h1 em { font-family: Georgia, serif; font-weight: 400; }
+    .intro-title {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      margin: 0 0 12px;
+    }
+    .hero-copy p {
+      max-width: 470px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #514c45;
+    }
+    .round-arrow {
+      display: inline-flex;
+      width: 43px;
+      height: 43px;
+      border: 1px solid #292522;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 23px;
+      margin: 8px 12px 0 0;
+      vertical-align: middle;
+    }
+    .hero-image-wrap { position: relative; }
+    .hero-image {
+      width: 100%;
+      height: 465px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 25px 40px rgba(50,43,34,.16);
+    }
+    .pill-link {
+      position: absolute;
+      right: -18px;
+      top: 48%;
+      background: #171514;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      padding: 14px 23px;
+      font-size: 13px;
+    }
+    .sparkle {
+      position: absolute;
+      color: #77715e;
+      font-size: 42px;
+    }
+    .sparkle.one { right: -45px; top: 25px; }
+    .sparkle.two { left: -25px; bottom: 12px; }
+    main { width: 90%; max-width: 1200px; margin: 0 auto 70px; }
+    section { scroll-margin-top: 25px; }
+    .section-heading { text-align: center; margin: 75px 0 30px; }
+    .section-heading small {
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #82796c;
+      font-size: 10px;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4vw, 48px);
+      margin: 10px 0;
+    }
+    .section-heading p {
+      color: #625c53;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 14px;
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .tip-card {
+      background: #f8f6f0;
+      padding: 16px 16px 22px;
+      border-radius: 5px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .tip-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0,0,0,.09);
+    }
+    .tip-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 18px;
+    }
+    .number {
+      color: #958775;
+      font-family: Georgia, serif;
+      font-size: 15px;
+    }
+    .tip-card h3 { font-size: 19px; margin: 8px 0; }
+    .tip-card p { font-size: 14px; line-height: 1.65; color: #625c53; margin: 0; }
+    .feature {
+      margin: 85px 0;
+      background: #292622;
+      color: #f7f3eb;
+      padding: 55px 7%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+    .feature h2 { font-size: 43px; }
+    .feature p { color: #ded8ce; font-size: 14px; line-height: 1.8; }
+    .feature img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .routine {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      counter-reset: step;
+    }
+    .routine article {
+      background: #dcd5c8;
+      padding: 25px;
+      min-height: 190px;
+    }
+    .routine article::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      font-family: Georgia, serif;
+      font-size: 28px;
+      color: #817765;
+    }
+    .routine h3 { margin: 12px 0 8px; font-size: 18px; }
+    .routine p { font-size: 14px; line-height: 1.65; color: #5f594f; }
+    .dos-donts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 25px;
+    }
+    .dos-donts article {
+      background: #f8f6f0;
+      padding: 28px;
+      border-radius: 5px;
+    }
+    .dos-donts h3 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: 400;
+      margin: 0 0 14px;
+    }
+    .dos-donts ul { padding-left: 20px; margin: 0; }
+    .dos-donts li { font-size: 14px; line-height: 1.9; color: #5f594f; }
+    .quote {
+      text-align: center;
+      margin: 85px auto;
+      max-width: 780px;
+      font-family: Georgia, serif;
+      font-size: clamp(25px, 4vw, 39px);
+      line-height: 1.3;
+    }
+    .quote span { color: #897d6a; font-style: italic; }
+    .faq {
+      max-width: 850px;
+      margin: auto;
+    }
+    details {
+      border-bottom: 1px solid #c9c1b5;
+      padding: 18px 4px;
+    }
+    summary { cursor: pointer; font-size: 16px; }
+    details p { color: #625c53; font-size: 14px; line-height: 1.7; }
+    footer {
+      background: #1c1a18;
+      color: #f5f1e9;
+      padding: 45px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    footer .logo { font-size: 30px; }
+    footer p { font-size: 12px; line-height: 1.8; color: #c8c1b7; }
+    .social { text-align: right; }
+    .social a { display: block; text-decoration: none; font-size: 13px; margin-top: 8px; }
+    @media (max-width: 800px) {
+      header { flex-direction: column; padding: 25px 5%; }
+      nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+      nav a { font-size: 12px; }
+      .hero { grid-template-columns: 1fr; padding-top: 45px; }
+      .hero-image { height: 350px; }
+      .pill-link { right: 8px; }
+      .tips-grid { grid-template-columns: 1fr 1fr; }
+      .feature { grid-template-columns: 1fr; padding: 35px 7%; }
+      .routine { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      h1 { letter-spacing: -3px; }
+      main { width: 92%; }
+      .tips-grid, .dos-donts { grid-template-columns: 1fr; }
+      .tip-card img { height: 230px; }
+      .hero-image { height: 300px; }
+      footer, .social { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Glow Guide<span>BEAUTY & CARE</span></div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#consejos">Consejos</a>
+      <a href="#rutina">Rutina</a>
+      <a href="#habitos">Hábitos</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-copy">
+      <div class="eyebrow">Tu guía de cuidado personal</div>
+      <h1>Resalta tu <em>glow</em> natural ✦</h1>
+      <div class="intro-title">About beauty</div>
+      <p>
+        En Glow Guide compartimos consejos sencillos de belleza y cuidado personal
+        para que puedas crear hábitos que te hagan sentir bien. Descubre ideas para
+        cuidar tu piel, mantener tu cabello saludable y disfrutar de tu estilo,
+        siempre respetando lo que te hace única.
+      </p>
+      <a class="round-arrow" href="#consejos" aria-label="Ver consejos">→</a>
+      <a href="#consejos" style="font-size:13px;text-decoration:none;">Descubrir consejos</a>
+    </div>
+    <div class="hero-image-wrap">
+      <span class="sparkle one">✦</span>
+      <img class="hero-image"
+        src="principal chica.jpg"Productos de cuidado personal sobre una mesa">
+      <a class="pill-link" href="#rutina">Ver rutina</a>
+      <span class="sparkle two">✧</span>
+    </div>
+  </section>
+
+  <main>
+    <section id="consejos">
+      <div class="section-heading">
+        <small>Pequeños detalles, grandes hábitos</small>
+        <h2>Consejos de belleza</h2>
+        <p>Ideas prácticas para incorporar a tu día a día. No necesitas muchos productos: lo importante es conocer tus necesidades y ser constante.</p>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <img src="piel cuidado.jpg" alt="Productos para el cuidado de la piel">
+          <div class="number">01 / SKINCARE</div>
+          <h3>Cuida tu piel con suavidad</h3>
+          <p>Limpia tu rostro con un producto adecuado para tu tipo de piel y evita tallarlo con fuerza. La constancia es más importante que usar muchos productos.</p>
+        </article>
+        <article class="tip-card">
+          <img src="makeup.jpg" alt="Brochas y maquillaje">
+          <div class="number">02 / MAKEUP</div>
+          <h3>Maquillaje limpio</h3>
+          <p>Lava tus brochas con regularidad, revisa la fecha de tus cosméticos y retira el maquillaje antes de dormir para mantener una buena higiene.</p>
+        </article>
+        <article class="tip-card">
+          <img src="cabello.jpg" alt="Cuidado del cabello">
+          <div class="number">03 / HAIR CARE</div>
+          <h3>Consiente tu cabello</h3>
+          <p>Usa acondicionador en medios y puntas, desenreda con paciencia y aplica protector térmico cuando utilices herramientas de calor.</p>
+        </article>
+        <article class="tip-card">
+          <img src="centella.jpg" alt="Crema para el cuidado personal">
+          <div class="number">04 / HIDRATACIÓN</div>
+          <h3>Mantén tu piel hidratada</h3>
+          <p>Elige una crema que se sienta cómoda en tu piel. Aplicarla después del baño puede ayudar a conservar la hidratación.</p>
+        </article>
+        <article class="tip-card">
+          <img src="organizado.jpg" alt="Accesorios de maquillaje">
+          <div class="number">05 / ORGANIZACIÓN</div>
+          <h3>Organiza tus productos</h3>
+          <p>Guarda tus productos en un lugar limpio y seco, cierra bien los envases y evita compartir artículos que tengan contacto directo con ojos o labios.</p>
+        </article>
+        <article class="tip-card">
+          <img src="chica.jpg">
+          <div class="number">06 / SELF CARE</div>
+          <h3>Dedica tiempo para ti</h3>
+          <p>Un momento de descanso, una rutina tranquila o una actividad que disfrutes también forman parte del cuidado personal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div>
+        <div class="eyebrow" style="color:#c6b9a7;">The everyday ritual</div>
+        <h2>La belleza también está en cuidarte.</h2>
+        <p>
+          No existe una sola forma de verse bien. Elige los hábitos y estilos que
+          te hagan sentir cómoda, evita compararte y recuerda que cada piel y cada
+          cabello tienen necesidades diferentes.
+        </p>
+        <a class="round-arrow" href="#habitos" style="border-color:#eee5d9;color:#fff;">→</a>
+      </div>
+      <img src="amigas.jpg" alt="Productos de belleza y cuidado personal">
+    </section>
+
+    <section id="rutina">
+      <div class="section-heading">
+        <small>Una rutina sencilla</small>
+        <h2>Tres pasos para empezar</h2>
+        <p>Adapta estos pasos a las necesidades de tu piel. Si un producto te causa irritación, deja de usarlo y consulta a un profesional de salud.</p>
+      </div>
+      <div class="routine">
+        <article>
+          <h3>Limpieza suave</h3>
+          <p>Lava tu rostro con agua tibia y un limpiador suave. No es necesario frotar ni lavar repetidamente.</p>
+        </article>
+        <article>
+          <h3>Hidratación</h3>
+          <p>Aplica una crema hidratante adecuada para tu piel para ayudar a mantenerla cómoda y protegida.</p>
+        </article>
+        <article>
+          <h3>Protección solar</h3>
+          <p>Utiliza protector solar de amplio espectro SPF 30 o superior y reaplica según sus indicaciones.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="habitos">
+      <div class="section-heading">
+        <small>Beauty notes</small>
+        <h2>Hábitos que sí hacen la diferencia</h2>
+      </div>
+      <div class="dos-donts">
+        <article>
+          <h3>✦ Recomendado</h3>
+          <ul>
+            <li>Revisar los ingredientes y las indicaciones de cada producto.</li>
+            <li>Probar productos nuevos con precaución.</li>
+            <li>Limpiar los accesorios de maquillaje.</li>
+            <li>Usar protector solar durante el día.</li>
+            <li>Respetar las necesidades naturales de tu piel y cabello.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>✦ Evita</h3>
+          <ul>
+            <li>Usar productos que provoquen ardor o irritación.</li>
+            <li>Compartir maquillaje de ojos o productos de uso personal.</li>
+            <li>Aplicar demasiados productos nuevos al mismo tiempo.</li>
+            <li>Acostarte sin retirar el maquillaje.</li>
+            <li>Seguir tendencias sin comprobar si son adecuadas para ti.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="quote">
+      “Tu mejor versión no se trata de cambiar quién eres, sino de <span>cuidarte y sentirte bien contigo.</span>”
+    </div>
+
+    <section id="preguntas">
+      <div class="section-heading">
+        <small>FAQ</small>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Necesito muchos productos para cuidar mi piel?</summary>
+          <p>No. Una rutina básica puede incluir limpieza suave, hidratación y protección solar durante el día. Puedes ajustarla según tus necesidades.</p>
+        </details>
+        <details>
+          <summary>¿Puedo usar el mismo producto que otra persona?</summary>
+          <p>No siempre. Cada persona tiene necesidades diferentes. Revisa que el producto sea adecuado para ti y evita compartir cosméticos de uso directo.</p>
+        </details>
+        <details>
+          <summary>¿Qué hago si un producto me irrita?</summary>
+          <p>Deja de utilizarlo. Si la molestia continúa o es intensa, consulta a un profesional de salud.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div class="logo">Glow Guide<span>BEAUTY & CARE</span></div>
+      <p>Consejos sencillos para cuidar de ti.<br>© 2026 Glow Guide</p>
+    </div>
+    <div class="social">
+      <p>SÍGUENOS</p>
+      <a href="#">Instagram · @glowguide.mx</a>
+      <a href="#">TikTok · @glowguide.mx</a>
+      <a href="mailto:hola@glowguide.mx">Contáctanos · glowguidemx@gmail.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
